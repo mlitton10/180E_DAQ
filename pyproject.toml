@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daq180e"
+dynamic = ["version"]  # taken from the latest git tag (vX.Y.Z) by setuptools-scm
+description = "Data acquisition and experiment control for the 180E plasma device"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "h5py",
+    "pyvisa>=1.12",
+]
+
+[project.optional-dependencies]
+# Pure-Python VISA backend with LeCroy VICP support.
+# Not needed when NI-VISA and the LeCroy VICP Passport are installed instead.
+vicp = ["pyvisa-py[vicp,psutil,hislip-discovery,usb-full]"]
+
+[project.scripts]
+# A console (not GUI) script on purpose: status messages and tracebacks go to the terminal.
+daq180e = "daq180e.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools_scm]
+# Tag v0.1.0 -> version 0.1.0. Commits after a tag get e.g. 0.1.1.dev3+g1a2b3c4.
+# Package data (configs, CSVs, pickles, stylesheet) is included automatically
+# because it is tracked in git - commit new data files before building.
