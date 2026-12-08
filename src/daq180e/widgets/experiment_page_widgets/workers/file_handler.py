@@ -95,7 +95,7 @@ class HDF5FileHandler:
                                                                       compression='gzip',
                                                                       compression_opts=9)
             self._time = self._scope_grp.create_dataset('time',
-                                             shape=(len(time),),
+                                             data=time,
                                              fletcher32=True,
                                              compression='gzip',
                                              compression_opts=9,
