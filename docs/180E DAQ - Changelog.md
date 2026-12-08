@@ -18,7 +18,7 @@ Add a line under **Unreleased** in the same pull request as the change. At relea
 
 ## [Unreleased]
 
-## [0.1.0] - not yet tagged
+## [0.1.0] - 12/8/2026
 
 This is the first packaged, versioned release. It is the baseline for everything after it: Cartesian XY probe scans with LeCroy acquisition to HDF5, plus the magnet field-line calculator. See [[180E DAQ]] for the feature overview and [[180E DAQ - Known Issues]] for what is still broken.
 
