@@ -9,7 +9,7 @@ aliases:
 
 # Experiment Control Tab
 
-Back to [[180E DAQ]] · Internals: [[180E DAQ - Data Run Workflow]] · Code: `gui_tester/widgets/experimentcontrol.py`
+Back to [[180E DAQ]] · Internals: [[180E DAQ - Data Run Workflow]] · Code: `src/daq180e/widgets/experimentcontrol.py`
 
 This is the first tab of the main window. You use it to move the probe, define a scan grid and run the acquisition.
 
@@ -115,12 +115,12 @@ This panel shows four LEDs (Motor, Oscilloscope, Acquisition, Saving) and a mess
 
 ### Select Device
 
-This dropdown lists every CSV in `gui_tester/data/machine_configurations/`. Choosing one loads it in a worker thread and redraws the chamber outline.
+This dropdown lists every CSV in `src/daq180e/data/machine_configurations/` by file name, without the `.csv`. Choosing one loads it in a worker thread and redraws the chamber outline.
 
 ## Running a scan, step by step
 
 1. **Power and network:** both motor drives and the scope are on and reachable ([[180E DAQ - Setup and Running#Bring-up checks]]).
-2. Launch `python main.py` from the repo root, keep the terminal visible (errors appear there), and select the **device** configuration.
+2. Start `daq180e` in a terminal and keep the terminal visible (errors appear there). Check that the version in the window title is the one you expect, then select the **device** configuration.
 3. **Set up the scope by hand:**
    - Display the channels you want saved (**C1–C4 only**; turn off math and memory traces).
    - Set timebase, record length, vertical scales and the trigger.

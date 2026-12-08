@@ -16,8 +16,8 @@ The oscilloscope is a Teledyne LeCroy WaveSurfer (X-Stream family) reached over 
 
 | Layer | Class | File |
 | --- | --- | --- |
-| Transport | `WaveSurferClient` | `gui_tester/devices/clients/wavesurfer_client.py` |
-| Instrument | `WaveSurfer` | `gui_tester/devices/wavesurfer.py` |
+| Transport | `WaveSurferClient` | `src/daq180e/devices/clients/wavesurfer_client.py` |
+| Instrument | `WaveSurfer` | `src/daq180e/devices/wavesurfer.py` |
 
 The instrument code is Patrick's 2016 `LeCroy_Scope.py` with the connection split out into a client class. The original references are in the module docstring:
 - LeCroy *Automation Command Reference* and *X-Stream Remote Control* manuals

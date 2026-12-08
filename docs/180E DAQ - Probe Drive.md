@@ -19,10 +19,10 @@ The probe is moved by two Applied Motion Products motor drives with Ethernet, on
 
 | Layer | Class | File | Responsibility |
 | --- | --- | --- | --- |
-| Transport | `MotorClient` | `gui_tester/devices/clients/motor_client.py` | TCP socket, packet framing, retries, lock |
-| Instrument | `Motor` | `gui_tester/devices/motor.py` | One drive: eSCL command vocabulary, response parsing |
-| System | `ProbeDriveXY` | `gui_tester/devices/probe_drive.py` | Two drives as one XY stage: cm ↔ steps, wait for motion |
-| GUI | `MotorMovement` | `gui_tester/widgets/experiment_page_widgets/MotorMovement_ui.py` | Buttons, owns the `ProbeDriveXY` |
+| Transport | `MotorClient` | `src/daq180e/devices/clients/motor_client.py` | TCP socket, packet framing, retries, lock |
+| Instrument | `Motor` | `src/daq180e/devices/motor.py` | One drive: eSCL command vocabulary, response parsing |
+| System | `ProbeDriveXY` | `src/daq180e/devices/probe_drive.py` | Two drives as one XY stage: cm ↔ steps, wait for motion |
+| GUI | `MotorMovement` | `src/daq180e/widgets/experiment_page_widgets/MotorMovement_ui.py` | Buttons, owns the `ProbeDriveXY` |
 
 ## Network protocol
 

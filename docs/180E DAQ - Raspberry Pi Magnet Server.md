@@ -19,10 +19,11 @@ A Raspberry Pi on the lab network (`192.168.0.5` in `network_setup.json`) turns 
 GUI ──TCP/JSON──▶ Pi ──PWM (GPIO)──▶ RC low-pass filter ──0–3.3 V──▶ PSU analog program input ──▶ magnet section
 ```
 
-Code that runs **on the Pi**: `gui_tester/devices/edge_code/rpi_magnet_controller.py`
+Code that runs **on the Pi**: `src/daq180e/devices/edge_code/rpi_magnet_controller.py`. Its Python packages are listed in `requirements-pi.txt` in the same folder (`pip install -r requirements-pi.txt` on the Pi). The Pi does not need the `daq180e` package itself. To deploy a specific version, copy the file from a tagged checkout (e.g. `git show v0.1.0:src/daq180e/devices/edge_code/rpi_magnet_controller.py > rpi_magnet_controller.py`) and note the tag.
+
 Client code that runs **on the DAQ PC**:
-- `gui_tester/widgets/magnet_control_widgets/workers/RaspberryPiController.py`, used by the GUI
-- `gui_tester/devices/clients/rpi_client.py`, a standalone client for the newer server
+- `src/daq180e/widgets/magnet_control_widgets/workers/RaspberryPiController.py`, used by the GUI
+- `src/daq180e/devices/clients/rpi_client.py`, a standalone client for the newer server
 
 > [!warning] Work in progress: the server file does not run as committed
 > `rpi_magnet_controller.py` holds **two server designs**, part-way through a migration from the first to the second.
@@ -139,7 +140,7 @@ Design B works in volts at the filter output. Each PSU's amps-per-volt on its an
 
 ## `PiClient` (DAQ-PC side, for design B)
 
-`gui_tester/devices/clients/rpi_client.py`:
+`src/daq180e/devices/clients/rpi_client.py`:
 - a background reader thread parses `hello`, `status` and reply messages
 - `_command()` waits on a `threading.Condition` for the reply, with a 3 s timeout
 - `status` returns the latest streamed status
@@ -149,8 +150,8 @@ Design B works in volts at the filter output. Each PSU's amps-per-volt on its an
 It also has a small CLI:
 
 ```bash
-python -m gui_tester.devices.clients.rpi_client 192.168.0.5 psu1=1.2 psu2=0.5   # set and wait to settle
-python -m gui_tester.devices.clients.rpi_client 192.168.0.5 --monitor           # print status every second
+python -m daq180e.devices.clients.rpi_client 192.168.0.5 psu1=1.2 psu2=0.5   # set and wait to settle
+python -m daq180e.devices.clients.rpi_client 192.168.0.5 --monitor           # print status every second
 ```
 
 > [!bug] `PiClient` will not run as written
