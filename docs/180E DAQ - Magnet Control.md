@@ -14,7 +14,7 @@ Back to [[180E DAQ]] · Pi side: [[180E DAQ - Raspberry Pi Magnet Server]]
 
 The **Magnets** tab predicts the vacuum magnetic field of the 180E device for three power-supply currents. It is also meant to send those currents to the supplies through a Raspberry Pi, but that link is not wired up yet.
 
-Code: `gui_tester/widgets/MagnetControl.py` and `gui_tester/widgets/magnet_control_widgets/`.
+Code: `src/daq180e/widgets/MagnetControl.py` and `src/daq180e/widgets/magnet_control_widgets/`.
 
 ## Layout
 
@@ -40,8 +40,7 @@ Code: `gui_tester/widgets/MagnetControl.py` and `gui_tester/widgets/magnet_contr
 
 The *PSU 1/2/3* boxes are display-only and always show `0`. Nothing updates them yet.
 
-> [!warning] The calculation fails when launched from the repo root
-> `FieldCalculation.py` opens `./data/magnet_information/*.pkl` relative to the **current directory**, while `main.py` must run from the repo root, where the folder is `gui_tester/data/…`. The result is a *"Load Error"* dialog with `FileNotFoundError`. Workaround: `ln -s gui_tester/data data` in the repo root. Fix: pass the directory down, as `MagnetGeometry` already does.
+The field maps are read from `src/daq180e/data/magnet_information/` (`paths.MAGNET_DATA_DIR`), whatever directory the program was started from. Before v0.1.0 this failed with a *"Load Error"* unless the program was started inside the package folder.
 
 ## The field model
 
@@ -69,7 +68,7 @@ The maps were generated elsewhere; the generating script is not in this repo. To
 
 ### Field-line tracing
 
-Field lines satisfy $dr/dz = B_r / B_z$. `FieldLines` (`workers/FieldCalculation.py:60`) works as follows:
+Field lines satisfy $dr/dz = B_r / B_z$. `FieldLines` (`workers/FieldCalculation.py:61`) works as follows:
 
 1. Interpolates $B_r/B_z$ on the grid with `scipy.interpolate.RegularGridInterpolator` (linear, extrapolating outside the grid).
 2. Starts **10 lines** at $z = z_{\min} + 1$ mm, with radii evenly spaced from 0 to `r_wall = 0.2` m.

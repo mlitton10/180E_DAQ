@@ -1,0 +1,4 @@
+# Packages for rpi_magnet_controller.py, installed on the Raspberry Pi (not the DAQ PC):
+#   pip install -r requirements-pi.txt
+RPi.GPIO   # legacy threaded server (port 5000)
+pigpio     # asyncio server (port 5025); also run `sudo pigpiod`

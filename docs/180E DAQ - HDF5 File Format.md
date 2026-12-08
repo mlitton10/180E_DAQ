@@ -10,14 +10,15 @@ aliases:
 
 # HDF5 File Format
 
-Back to [[180E DAQ]] · Writer: `gui_tester/widgets/experiment_page_widgets/workers/file_handler.py`
+Back to [[180E DAQ]] · Writer: `src/daq180e/widgets/experiment_page_widgets/workers/file_handler.py`
 
-Every data run writes one `.h5` file. The layout below was confirmed by running `HDF5FileHandler` with synthetic data and inspecting the result with `h5py`.
+Every data run writes one `.h5` file. The layout below is **format 1.1**, written by daq180e v0.1.0 and later. It was confirmed by running `HDF5FileHandler` with synthetic data and inspecting the result with `h5py`. For older files, see [[#Format versions]].
 
 ## Layout
 
 ```text
-run.h5
+run.h5                                       attrs file_format_version, software_version,
+│                                                  git_commit, git_describe  (see below)
 ├── positions                                float64 (N, 2)       x, y [cm] of each record (commanded)
 ├── Acquisition/                             attr run_time = time.ctime() at file creation
 │   └── LeCroy_scope/                        attr ScopeType = scope *IDN? string
@@ -36,6 +37,34 @@ run.h5
 - Trace datasets are named with the **short** LeCroy names (`C1`, not `Channel1`). Only traces that were displayed on the scope when the run started are present.
 - Data are already converted to volts with the scope's gain and offset, so you do not need the header for amplitude.
 - Header and time datasets use gzip level 9 and Fletcher-32 checksums. Trace datasets are uncompressed and chunked by h5py automatically.
+
+## Root attributes: which code wrote the file
+
+| Attribute | Example | Meaning |
+| --- | --- | --- |
+| `file_format_version` | `1.1` | Layout version; see [[#Format versions]] |
+| `software_version` | `0.1.0` | Installed daq180e version |
+| `git_commit` | `ecf1230cacf0…` | Exact commit that was running, or `unknown` for a wheel install |
+| `git_describe` | `v0.1.0`, `v0.1.0-2-g1a2b3c4-dirty` | Nearest tag and commits since it; `-dirty` means uncommitted edits |
+
+```python
+with h5py.File("run.h5") as f:
+    print(dict(f.attrs))
+```
+
+How these are produced, and how to get back to that exact code, is covered in [[180E DAQ - Versioning and Releases#Data file provenance]].
+
+## Format versions
+
+| Format | Written by | How to recognise it | Changes |
+| --- | --- | --- | --- |
+| legacy | 2017–2018 scripts (`archived/`) | datasets named `Channel1` … | See [[#Differences from the legacy (2017–2018) format]] |
+| 1.0 | `gui_tester` code, before v0.1.0 | `C1`-style datasets, **no** `file_format_version` attribute | Layout above, without root attributes |
+| 1.1 | daq180e v0.1.0 → | `file_format_version = "1.1"` | Adds the four root attributes. Readers for 1.0 still work. |
+
+In analysis code: `fmt = f.attrs.get("file_format_version", "1.0")`.
+
+When the writer changes, bump `FILE_FORMAT_VERSION` in `file_handler.py` and add a row here. The rules are in [[180E DAQ - Versioning and Releases#When to bump the file format version]].
 
 ## Caveats when analysing
 
@@ -110,7 +139,7 @@ xy = pos[:n_complete:spp]                                 # (n_positions, 2)
 c1_mean = c1.mean(axis=1)
 ```
 
-The byte offsets in `parse_header` come from the format string `WAVEDESC_FMT` in `gui_tester/devices/wavesurfer.py`. They match LeCroy's standard WAVEDESC template. The acquisition code assumes little-endian data, as the reader does. The full field list is in [[180E DAQ - LeCroy Scope#WAVEDESC header]].
+The byte offsets in `parse_header` come from the format string `WAVEDESC_FMT` in `src/daq180e/devices/wavesurfer.py`. They match LeCroy's standard WAVEDESC template. The acquisition code assumes little-endian data, as the reader does. The full field list is in [[180E DAQ - LeCroy Scope#WAVEDESC header]].
 
 ## Differences from the legacy (2017–2018) format
 

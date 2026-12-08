@@ -12,12 +12,16 @@ aliases:
 
 Back to [[180E DAQ]]
 
-This list comes from a code review of commit `612c345` on branch `gui_tester` (2026-12-08). Items marked **(verified)** were reproduced off-line. The others follow directly from the code but were not exercised on hardware. Each item is a checkbox so you can tick it off in Obsidian as it gets fixed. Line numbers refer to that commit.
+This list started from a code review on 2026-12-08. Items marked **(verified)** were reproduced off-line. The others follow directly from the code but were not exercised on hardware. Line numbers refer to v0.1.0 and drift as the code changes; the function names are the stable reference.
+
+When you fix an item:
+1. Tick it, add *(fixed in vX.Y.Z)*, and move it to [[#Fixed]] at the bottom.
+2. Add a line to [[180E DAQ - Changelog]].
 
 ## 1. Affects the data you save
 
 - [ ] **`time` dataset is never written (all zeros)** (verified)
-  - **Where:** `workers/file_handler.py:82-87` creates `Acquisition/LeCroy_scope/time` but nothing assigns to it.
+  - **Where:** `workers/file_handler.py:97-102` creates `Acquisition/LeCroy_scope/time` but nothing assigns to it.
   - **Fix:** create it with `data=time` instead of `shape=`.
   - **Workaround:** rebuild the time axis from the header ([[180E DAQ - HDF5 File Format#Reading a file in Python]]).
 - [ ] **Every trace gets the last trace's WAVEDESC header**
@@ -34,8 +38,8 @@ This list comes from a code review of commit `612c345` on branch `gui_tester` (2
   - **Where:** only commanded positions go into `/positions`. The encoder readback from `current_probe_position()` is only sent to the GUI.
   - **Fix:** add an `/encoder_positions` dataset.
 - [ ] **Header dtype size typo** (verified)
-  - **Where:** `file_handler.py:60` uses `WAVEDESC_SIZE=364`, but the header is 346 bytes, so records are zero-padded.
-  - **Fix:** `from gui_tester.devices.wavesurfer import WAVEDESC_SIZE`.
+  - **Where:** `file_handler.py:75` uses `WAVEDESC_SIZE=364`, but the header is 346 bytes, so records are zero-padded.
+  - **Fix:** `from daq180e.devices.wavesurfer import WAVEDESC_SIZE`.
 - [ ] **Scope averaging is not awaited.** A single trigger is taken per record. If the scope's averaging is on, the saved trace may be a partial average. Either document "averaging off", or call `wait_for_sweeps()` when the averaging count is > 1.
 
 ## 2. Crashes the application or a feature doesn't work
@@ -52,10 +56,6 @@ This list comes from a code review of commit `612c345` on branch `gui_tester` (2
 - [ ] **Polar scans fail**
   - **Where:** `experimentcontrol.py:58-80`. `compute_polar_experiment_position_list()` returns `(X, Y)` arrays instead of a list of `[x, y]` points and ignores `num_shots`.
   - **Fix:** return `[[x, y]] * num_shots` per point, as the Cartesian version does.
-- [ ] **Magnet field calculation can't find its data**
-  - **Where:** `magnet_control_widgets/workers/FieldCalculation.py:10-21` opens `./data/magnet_information/…`, which only exists if you run from inside `gui_tester/`, but `main.py` must run from the repo root.
-  - **Fix:** pass `magnet_geometry_dir` through.
-  - **Workaround:** `ln -s gui_tester/data data`.
 - [ ] **"Set Current" doesn't set any current**
   - **Where:** `CurrentControlWidget.currentSet` is emitted (`CurrentControlWidget.py:32`) but never connected. `RaspberryPiController.set_outputs()` is never called.
   - **Next steps:** see [[180E DAQ - Magnet Control#Wiring still needed to actually set currents]].
@@ -96,7 +96,6 @@ This list comes from a code review of commit `612c345` on branch `gui_tester` (2
 
 ## 5. Code health
 
-- [ ] `requirements.txt` lists `PyQt5` and `pyqt6-sip` but not `PyQt6`.
 - [ ] `WaveSurfer.wait_for_max_sweeps()` calls `self.scope.write_status_msg` (should be `self.write_status_msg`).
 - [ ] `WaveSurfer.autoscale()` assigns into a tuple (`bins[1] = …`).
 - [ ] `WaveSurferClient.disconnect()` raises `AttributeError` when `connection` is `None` (currently swallowed by the worker's cleanup). `ConnectionError` messages are built from tuples.
@@ -104,9 +103,15 @@ This list comes from a code review of commit `612c345` on branch `gui_tester` (2
 - [ ] `MotorClient` reads each reply with one `recv(1024)`. Read until CR instead.
 - [ ] `MotorClient.MSIPA_CACHE_FN` and `motor_heartbeat.py` are leftovers.
 - [ ] `data_running` is a module-level global. Make it an attribute of `ExperimentControl`.
-- [ ] Unused panels (`AxisControls`, `SoftwareVersion`) and the `version_number` constants.
-- [ ] `src/machineDaqApp/` holds empty files, and `main.py` there imports a non-existent `myapp`.
-- [ ] Root `__pycache__/` files show as deleted in git, and the new `__pycache__/` folders are untracked. Add a `.gitignore`.
+- [ ] Unused panels (`AxisControls`, `SoftwareVersion`) and the `version_number` constants. The `SoftwareVersion` panel could now show `daq180e.provenance.version_label()`.
 - [ ] No automated tests. The probe-position generator, the HDF5 writer and the WAVEDESC parsing are all easy to unit-test without hardware.
 
-Related: [[180E DAQ - Architecture]], [[180E DAQ - Data Run Workflow]]
+## Fixed
+
+- [x] **Magnet field calculation couldn't find its data** *(fixed in v0.1.0)*. `FieldCalculation.py` opened `./data/magnet_information/…` relative to the current directory. It now uses `paths.MAGNET_DATA_DIR`.
+- [x] **App had to be started from the repository root** *(fixed in v0.1.0)*. All bundled files are now located through `src/daq180e/paths.py`.
+- [x] **`requirements.txt` listed PyQt5 instead of PyQt6** *(fixed in v0.1.0)*. Dependencies are now declared in `pyproject.toml`.
+- [x] **Stale and untracked `__pycache__` files, no `.gitignore`** *(fixed in v0.1.0)*.
+- [x] **Empty `src/machineDaqApp/` placeholder** *(removed before v0.1.0)*.
+
+Related: [[180E DAQ - Architecture]], [[180E DAQ - Data Run Workflow]], [[180E DAQ - Changelog]]

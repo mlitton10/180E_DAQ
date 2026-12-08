@@ -1,0 +1,18 @@
+# Python bytecode and build output
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Local environments and editor settings
+venv/
+.venv/
+.idea/
+
+# Files the app writes into the directory it is started from
+scope_screen_dump.png
+
+# Data runs belong in a data directory, not in the code repository
+# (use `git add -f` if you really want to commit a sample file)
+*.h5

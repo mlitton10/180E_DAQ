@@ -11,7 +11,7 @@ aliases:
 
 Back to [[180E DAQ]] · User guide: [[180E DAQ - Experiment Control Tab]]
 
-This note follows one acquisition from the **Start Data Acquisition** click to the closed HDF5 file. Line numbers refer to commit `612c345`.
+This note follows one acquisition from the **Start Data Acquisition** click to the closed HDF5 file. Line numbers refer to v0.1.0.
 
 ## Overview
 
@@ -53,7 +53,7 @@ sequenceDiagram
 
 ## 1. GUI side: `ExperimentControl.start_data_run()`
 
-`gui_tester/widgets/experimentcontrol.py:229`
+`src/daq180e/widgets/experimentcontrol.py:229`
 
 1. A `QFileDialog` asks for the output path. Cancelling returns without doing anything.
 2. The grid parameters (`PositionControls.collect_parameters()`) and run parameters (`AcquisitionControls.get_values()`) are collected.
@@ -81,7 +81,7 @@ sequenceDiagram
 
 ## 2. Worker side: `ExperimentWorker.run()`
 
-`gui_tester/widgets/experiment_page_widgets/workers/DataRunWorker.py:54`
+`src/daq180e/widgets/experiment_page_widgets/workers/DataRunWorker.py:54`
 
 ### Setup
 

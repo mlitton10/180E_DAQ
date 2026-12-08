@@ -15,7 +15,7 @@ Back to [[180E DAQ]]
 
 ```mermaid
 flowchart TD
-    main["main.py<br/>MainWindow (QTabWidget)"]
+    main["app.py<br/>MainWindow (QTabWidget)"]
     main --> EC["ExperimentControl tab"]
     main --> MW["MagnetWidget tab"]
 
@@ -57,13 +57,15 @@ flowchart TD
 
 | Layer | Location | Contents |
 | --- | --- | --- |
-| Entry point | `main.py` | Builds `QApplication`, applies the style, reads `AppConfig`, creates `MainWindow` with two tabs, calls each tab's `shutdown()` in `closeEvent` |
-| Configuration | `gui_tester/config.py`, `gui_tester/utils/file_util.py` | `AppConfig.device_ip(name)`; `list_data_files(dir)` returns sorted `*.csv` paths |
-| Transport clients | `gui_tester/devices/clients/` | `DeviceClient` ABC (`connect`, `disconnect`, `is_connected`) and its implementations `MotorClient`, `WaveSurferClient`, `PiClient` |
-| Instruments | `gui_tester/devices/` | `Motor`, `ProbeDriveXY`, `WaveSurfer`. They know the command set; the clients only move bytes. |
-| Edge code | `gui_tester/devices/edge_code/` | Runs on the Raspberry Pi, not on the DAQ PC |
-| GUI base classes | `gui_tester/widgets/basic_templates/` | Tab, panel and worker templates and form-row widgets (below) |
-| Panels | `gui_tester/widgets/experiment_page_widgets/`, `magnet_control_widgets/` | One class per group box |
+| Packaging | `pyproject.toml` | Package name, dependencies, the `daq180e` command (→ `daq180e.app:main`), version from git tags ([[180E DAQ - Versioning and Releases]]) |
+| Entry point | `src/daq180e/app.py` | Parses `--config` / `--version`, builds `QApplication`, applies the style, reads `AppConfig`, creates `MainWindow` with two tabs, calls each tab's `shutdown()` in `closeEvent`. Also reachable through `__main__.py` (`python -m daq180e`) and the root `main.py` launcher. |
+| Package infrastructure | `src/daq180e/__init__.py`, `paths.py`, `provenance.py` | `__version__`; absolute locations of bundled files; `software_provenance()` / `version_label()` for data files and the window title |
+| Configuration | `src/daq180e/config.py`, `src/daq180e/utils/file_util.py` | `AppConfig.device_ip(name)`; `list_data_files(dir)` returns sorted `*.csv` paths |
+| Transport clients | `src/daq180e/devices/clients/` | `DeviceClient` ABC (`connect`, `disconnect`, `is_connected`) and its implementations `MotorClient`, `WaveSurferClient`, `PiClient` |
+| Instruments | `src/daq180e/devices/` | `Motor`, `ProbeDriveXY`, `WaveSurfer`. They know the command set; the clients only move bytes. |
+| Edge code | `src/daq180e/devices/edge_code/` | Runs on the Raspberry Pi, not on the DAQ PC |
+| GUI base classes | `src/daq180e/widgets/basic_templates/` | Tab, panel and worker templates and form-row widgets (below) |
+| Panels | `src/daq180e/widgets/experiment_page_widgets/`, `magnet_control_widgets/` | One class per group box |
 | Workers | `…/workers/` | Code that runs off the GUI thread |
 | Schemas | `…/schemas/schemas.py` | `QuickExperimentRunConfig` dataclass passed from GUI to worker |
 
@@ -151,6 +153,8 @@ Concurrency safeguards:
 - **New instrument:** add a `DeviceClient` subclass in `devices/clients/`, an instrument class in `devices/`, the IP in `network_setup.json`, and pass it into the tab like `device_ips`.
 - **New panel:** subclass `BasicAppWidget`, implement the three `_…` methods, and add it to the tab's `_build_layout()`.
 - **New background task:** subclass `Worker`, implement `do_work()` returning a tuple, and start it with `run_worker_async`.
-- **New saved quantity:** extend `HDF5FileHandler.append()` (see [[180E DAQ - HDF5 File Format]]) and pass the value from `ExperimentWorker._run_experiment()`.
+- **New saved quantity:** extend `HDF5FileHandler.append()` (see [[180E DAQ - HDF5 File Format]]), pass the value from `ExperimentWorker._run_experiment()`, and bump `FILE_FORMAT_VERSION`.
+- **New bundled data file:** put it under `src/daq180e/`, add a constant to `paths.py`, and commit it. Only git-tracked files are packaged.
+- **New dependency:** add it to `dependencies` in `pyproject.toml`, then `pip install -e .`.
 
-Related: [[180E DAQ - Data Run Workflow]], [[180E DAQ - Legacy Code]]
+Related: [[180E DAQ - Data Run Workflow]], [[180E DAQ - Versioning and Releases]], [[180E DAQ - Legacy Code]]
