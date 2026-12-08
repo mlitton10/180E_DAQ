@@ -5,18 +5,18 @@ import numpy as np
 from PyQt6.QtCore import QThreadPool
 from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import QLabel, QGridLayout, QMessageBox, QFileDialog
-from gui_tester.widgets.basic_templates.basic_application_tab import ApplicationTab
-from gui_tester.widgets.experiment_page_widgets.DeviceSpecification_ui import DeviceSpecification
-from gui_tester.widgets.experiment_page_widgets.schemas.schemas import QuickExperimentRunConfig
-from gui_tester.widgets.experiment_page_widgets.status_ui import StatusWidget
-from gui_tester.widgets.experiment_page_widgets.workers.DataRunWorker import ExperimentWorker
-from gui_tester.widgets.experiment_page_widgets.workers.LoadMachineConfig import LoadMachineWorker
-from gui_tester.widgets.experiment_page_widgets.MotorMovement_ui import MotorMovement
-from gui_tester.widgets.experiment_page_widgets.AcquisitionControls_ui import AcquisitionControls
-from gui_tester.widgets.experiment_page_widgets.canvas_ui import MyMplCanvas, compute_point_grid, \
+from src.widgets.basic_templates.basic_application_tab import ApplicationTab
+from src.widgets.experiment_page_widgets.DeviceSpecification_ui import DeviceSpecification
+from src.widgets.experiment_page_widgets.schemas.schemas import QuickExperimentRunConfig
+from src.widgets.experiment_page_widgets.status_ui import StatusWidget
+from src.widgets.experiment_page_widgets.workers.DataRunWorker import ExperimentWorker
+from src.widgets.experiment_page_widgets.workers.LoadMachineConfig import LoadMachineWorker
+from src.widgets.experiment_page_widgets.MotorMovement_ui import MotorMovement
+from src.widgets.experiment_page_widgets.AcquisitionControls_ui import AcquisitionControls
+from src.widgets.experiment_page_widgets.canvas_ui import MyMplCanvas, compute_point_grid, \
 	compute_point_grid_polar
-from gui_tester.widgets.experiment_page_widgets.ScopeControls_ui import ScopeChannel
-from gui_tester.widgets.experiment_page_widgets.PositionControls_ui import PositionControls
+from src.widgets.experiment_page_widgets.ScopeControls_ui import ScopeChannel
+from src.widgets.experiment_page_widgets.PositionControls_ui import PositionControls
 
 dir_path=os.path.dirname(os.path.realpath(__file__))
 version_number="03/01/2018 12:37pm"			# update this when a change has been made

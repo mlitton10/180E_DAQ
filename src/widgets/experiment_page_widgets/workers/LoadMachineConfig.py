@@ -1,7 +1,7 @@
 import csv
 
 from PyQt6.QtCore import pyqtSignal
-from gui_tester.widgets.basic_templates.generic_worker import Worker
+from src.widgets.basic_templates.generic_worker import Worker
 
 
 class LoadMachineWorker(Worker):

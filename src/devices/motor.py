@@ -1,6 +1,6 @@
 import time
 
-from gui_tester.devices.clients.motor_client import MotorClient
+from src.devices.clients.motor_client import MotorClient
 
 
 class Motor:

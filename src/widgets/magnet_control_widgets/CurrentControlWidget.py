@@ -1,7 +1,7 @@
 from PyQt6.QtCore import pyqtSignal, pyqtSlot
 from PyQt6.QtWidgets import QPushButton, QGridLayout, QCheckBox
-from gui_tester.widgets.basic_templates.TextInputBox import UserDoubleSpinBoxRow
-from gui_tester.widgets.basic_templates.basic_application_widget import BasicAppWidget
+from src.widgets.basic_templates.TextInputBox import UserDoubleSpinBoxRow
+from src.widgets.basic_templates.basic_application_widget import BasicAppWidget
 
 
 class CurrentControlWidget(BasicAppWidget):

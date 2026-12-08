@@ -2,17 +2,17 @@ from PyQt6.QtCore import QThread, QThreadPool
 from PyQt6.QtWidgets import (
     QGridLayout, QMessageBox,
 )
-from gui_tester.widgets.basic_templates.basic_application_tab import ApplicationTab
+from src.widgets.basic_templates.basic_application_tab import ApplicationTab
 
-from gui_tester.widgets.magnet_control_widgets.CurrentDisplay import CurrentDisplay
-from gui_tester.widgets.magnet_control_widgets.CurrentControlWidget import CurrentControlWidget
-from gui_tester.widgets.magnet_control_widgets.FieldLine import FieldLine
-from gui_tester.widgets.magnet_control_widgets.FieldStrength import FieldStrength
+from src.widgets.magnet_control_widgets.CurrentDisplay import CurrentDisplay
+from src.widgets.magnet_control_widgets.CurrentControlWidget import CurrentControlWidget
+from src.widgets.magnet_control_widgets.FieldLine import FieldLine
+from src.widgets.magnet_control_widgets.FieldStrength import FieldStrength
 
 import pickle
 
-from gui_tester.widgets.magnet_control_widgets.workers.FieldCalculation import FieldCalculationWorker
-from gui_tester.widgets.magnet_control_widgets.workers.RaspberryPiController import RaspberryPiController
+from src.widgets.magnet_control_widgets.workers.FieldCalculation import FieldCalculationWorker
+from src.widgets.magnet_control_widgets.workers.RaspberryPiController import RaspberryPiController
 
 
 class MagnetGeometry:

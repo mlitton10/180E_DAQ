@@ -7,8 +7,8 @@ Oct 2017
 """
 import time
 
-from gui_tester.devices.clients.motor_client import MotorClient
-from gui_tester.devices.motor import Motor
+from src.devices.clients.motor_client import MotorClient
+from src.devices.motor import Motor
 
 
 #############################################################################################

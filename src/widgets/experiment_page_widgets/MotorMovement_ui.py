@@ -3,13 +3,13 @@ import sys
 
 from PyQt6.QtWidgets import QPushButton, QGridLayout, QMessageBox, QApplication, QLineEdit
 
-from gui_tester.devices.probe_drive import ProbeDriveXY
-from gui_tester.widgets.basic_templates.basic_application_widget import BasicAppWidget
+from src.devices.probe_drive import ProbeDriveXY
+from src.widgets.basic_templates.basic_application_widget import BasicAppWidget
 
 dir_path=os.path.dirname(os.path.realpath(__file__))
 version_number="03/01/2018 12:37pm"			# update this when a change has been made
 
-from gui_tester.widgets.basic_templates.TextInputBox import UserTextRow, make_form_table, UserDoubleSpinBoxRow
+from src.widgets.basic_templates.TextInputBox import UserTextRow, make_form_table, UserDoubleSpinBoxRow
 
 
 class MotorMovement(BasicAppWidget):

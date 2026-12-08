@@ -4,10 +4,10 @@ from pathlib import Path
 
 from PyQt6.QtWidgets import QMainWindow, QTabWidget, QApplication, QStyleFactory
 
-from gui_tester.config import AppConfig
-from gui_tester.utils.file_util import list_data_files
-from gui_tester.widgets.MagnetControl import MagnetWidget, MagnetGeometry
-from gui_tester.widgets.experimentcontrol import ExperimentControl
+from src.config import AppConfig
+from src.utils.file_util import list_data_files
+from src.widgets.MagnetControl import MagnetWidget, MagnetGeometry
+from src.widgets.experimentcontrol import ExperimentControl
 
 
 class MainWindow(QMainWindow):
@@ -35,12 +35,12 @@ class MainWindow(QMainWindow):
 
 def main():
 	style_path = os.path.join(
-		"gui_tester/resources",
+		"src/resources",
 		"styles",
 		"dark.qss"
 	)
 
-	config_path = Path("gui_tester/config", "network_setup.json")
+	config_path = Path("src/config", "network_setup.json")
 
 	app = QApplication(sys.argv)
 	app.setStyle(QStyleFactory.create("Fusion"))
@@ -48,10 +48,10 @@ def main():
 	with open(style_path) as f:
 		app.setStyleSheet(f.read())
 
-	config = AppConfig("gui_tester/config/network_setup.json")
+	config = AppConfig("src/config/network_setup.json")
 
-	machine_configuration_dir = "gui_tester/data/machine_configurations/"
-	magnet_geometry_dir = "gui_tester/data/magnet_information/"
+	machine_configuration_dir = "src/data/machine_configurations/"
+	magnet_geometry_dir = "src/data/magnet_information/"
 	machine_config_paths = list_data_files(machine_configuration_dir)
 	window = MainWindow(machine_config_paths, magnet_geometry_dir, config)
 

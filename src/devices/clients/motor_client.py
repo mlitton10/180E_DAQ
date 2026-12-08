@@ -2,7 +2,7 @@ import socket
 import threading
 import time
 
-from gui_tester.devices.clients.base import DeviceClient
+from src.devices.clients.base import DeviceClient
 
 
 class MotorClient(DeviceClient):

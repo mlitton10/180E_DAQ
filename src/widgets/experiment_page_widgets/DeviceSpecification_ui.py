@@ -1,7 +1,7 @@
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QGridLayout
-from gui_tester.widgets.basic_templates.TextInputBox import DropdownRow
-from gui_tester.widgets.basic_templates.basic_application_widget import BasicAppWidget
+from src.widgets.basic_templates.TextInputBox import DropdownRow
+from src.widgets.basic_templates.basic_application_widget import BasicAppWidget
 
 
 class DeviceSpecification(BasicAppWidget):

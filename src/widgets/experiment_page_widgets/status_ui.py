@@ -1,7 +1,7 @@
 from PyQt6.QtCore import pyqtSlot
 from PyQt6.QtWidgets import QVBoxLayout, QLabel, QGridLayout
-from gui_tester.widgets.basic_templates.basic_application_widget import BasicAppWidget
-from gui_tester.widgets.basic_templates.status_led import StatusLED, LEDState
+from src.widgets.basic_templates.basic_application_widget import BasicAppWidget
+from src.widgets.basic_templates.status_led import StatusLED, LEDState
 
 
 class StatusWidget(BasicAppWidget):

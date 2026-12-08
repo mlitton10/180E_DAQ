@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from gui_tester.devices.probe_drive import ProbeDriveXY
+from src.devices.probe_drive import ProbeDriveXY
 
 
 @dataclass

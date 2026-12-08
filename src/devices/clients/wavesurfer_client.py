@@ -2,7 +2,7 @@ import time
 
 import numpy as np
 import pyvisa as visa
-from gui_tester.devices.clients.base import DeviceClient
+from src.devices.clients.base import DeviceClient
 from pyvisa.resources import MessageBasedResource
 
 

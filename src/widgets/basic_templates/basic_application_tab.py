@@ -3,7 +3,7 @@ from PyQt6.QtWidgets import (
     QWidget
 )
 
-from gui_tester.widgets.basic_templates.generic_worker import Worker
+from src.widgets.basic_templates.generic_worker import Worker
 
 
 class ApplicationTab(QWidget):

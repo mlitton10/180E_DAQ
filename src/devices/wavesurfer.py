@@ -34,7 +34,7 @@ NI VISA Manuals:
 
 import numpy
 import pyvisa as visa
-from gui_tester.devices.clients.wavesurfer_client import WaveSurferClient
+from src.devices.clients.wavesurfer_client import WaveSurferClient
 from pyvisa.resources import MessageBasedResource
 from pyvisa.errors import VisaIOError
 import collections

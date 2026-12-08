@@ -3,7 +3,7 @@ import numpy as np
 from scipy.interpolate import RegularGridInterpolator
 import pickle
 
-from gui_tester.widgets.basic_templates.generic_worker import Worker
+from src.widgets.basic_templates.generic_worker import Worker
 
 
 def calculate_magnetic_field(currents):

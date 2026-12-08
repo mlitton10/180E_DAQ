@@ -2,9 +2,9 @@ import os.path
 
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QPushButton, QGridLayout
-from gui_tester.widgets.basic_templates.TextInputBox import make_form_table, UserDoubleSpinBoxRow, UserSpinBoxRow, \
+from src.widgets.basic_templates.TextInputBox import make_form_table, UserDoubleSpinBoxRow, UserSpinBoxRow, \
 	DropdownRow
-from gui_tester.widgets.basic_templates.basic_application_widget import BasicAppWidget
+from src.widgets.basic_templates.basic_application_widget import BasicAppWidget
 
 dir_path=os.path.dirname(os.path.realpath(__file__))
 version_number="03/01/2018 12:37pm"			# update this when a change has been made

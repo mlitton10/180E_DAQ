@@ -4,16 +4,16 @@ import time
 from pathlib import Path
 
 import numpy as np
-from gui_tester.devices.probe_drive import ProbeDriveXY
-from gui_tester.devices.wavesurfer import WaveSurfer
-from gui_tester.widgets.basic_templates.generic_worker import Worker
+from src.devices.probe_drive import ProbeDriveXY
+from src.devices.wavesurfer import WaveSurfer
+from src.widgets.basic_templates.generic_worker import Worker
 
 import threading
 import traceback
 from PyQt6.QtCore import pyqtSignal, pyqtSlot, QObject, QRunnable
 
-from gui_tester.widgets.experiment_page_widgets.schemas.schemas import QuickExperimentRunConfig
-from gui_tester.widgets.experiment_page_widgets.workers.file_handler import HDF5FileHandler
+from src.widgets.experiment_page_widgets.schemas.schemas import QuickExperimentRunConfig
+from src.widgets.experiment_page_widgets.workers.file_handler import HDF5FileHandler
 
 
 class ExperimentWorker(Worker):
