@@ -10,7 +10,7 @@ from daq180e.provenance import software_provenance
 # meaning of the data changes: MAJOR when old analysis code would break, MINOR when
 # something is only added or corrected. Record each bump in the changelog's
 # "Data format" section. History: docs/180E DAQ - HDF5 File Format.md
-FILE_FORMAT_VERSION = "1.2"
+FILE_FORMAT_VERSION = "1.3"
 
 
 class HDF5FileHandler:
