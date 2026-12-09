@@ -621,7 +621,7 @@ class WaveSurfer:
         t0 = self.hdr.horiz_offset
         return numpy.linspace(t0, t0+n_samples*self.hdr.horiz_interval, n_samples, endpoint=False)
 
-    def arm_scope(self, timeout=10, poll_interval=0.02):
+    def arm_scope(self, timeout=10, poll_interval=0.02, retries=5):
         self.scope.write('TRIG_MODE SINGLE')
         deadline = time.time() + timeout
         while time.time() < deadline:
