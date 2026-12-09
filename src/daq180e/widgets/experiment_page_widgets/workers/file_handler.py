@@ -10,7 +10,7 @@ from daq180e.provenance import software_provenance
 # meaning of the data changes: MAJOR when old analysis code would break, MINOR when
 # something is only added or corrected. Record each bump in the changelog's
 # "Data format" section. History: docs/180E DAQ - HDF5 File Format.md
-FILE_FORMAT_VERSION = "1.1"
+FILE_FORMAT_VERSION = "1.2"
 
 
 class HDF5FileHandler:
@@ -95,7 +95,7 @@ class HDF5FileHandler:
                                                                       compression='gzip',
                                                                       compression_opts=9)
             self._time = self._scope_grp.create_dataset('time',
-                                             shape=(len(time),),
+                                             data=time,
                                              fletcher32=True,
                                              compression='gzip',
                                              compression_opts=9,

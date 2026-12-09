@@ -18,6 +18,15 @@ Add a line under **Unreleased** in the same pull request as the change. At relea
 
 ## [Unreleased]
 
+## [0.1.1] - 12/9/2026
+
+### Fixed
+- Correct file_handler.py in order to actually record the time array from the scope 
+- This change bumps the file format to v1.2
+
+### Data Format
+- **1.2**: time_array is now saved to hdf5 file, placeholder zeros array is no longer what is left recorded
+
 ## [0.1.0] - 12/8/2026
 
 This is the first packaged, versioned release. It is the baseline for everything after it: Cartesian XY probe scans with LeCroy acquisition to HDF5, plus the magnet field-line calculator. See [[180E DAQ]] for the feature overview and [[180E DAQ - Known Issues]] for what is still broken.
