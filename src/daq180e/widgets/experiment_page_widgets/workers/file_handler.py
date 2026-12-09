@@ -93,7 +93,8 @@ class HDF5FileHandler:
                                                                       dtype="V%i" % WAVEDESC_SIZE,
                                                                       fletcher32=True,
                                                                       compression='gzip',
-                                                                      compression_opts=9)
+                                                                      compression_opts=9,
+                                                                       )
             self._time = self._scope_grp.create_dataset('time',
                                              data=time,
                                              fletcher32=True,
