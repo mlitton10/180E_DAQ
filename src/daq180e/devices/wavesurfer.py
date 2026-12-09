@@ -624,10 +624,13 @@ class WaveSurfer:
     def arm_scope(self, timeout=10, poll_interval=0.02, retries=5):
         self.scope.write('TRIG_MODE SINGLE')
         deadline = time.time() + timeout
-        while time.time() < deadline:
-            if self.scope.query('TRIG_MODE?').strip() == 'STOP' and int(self.scope.query("*OPC?")) == 1:
-                return
-            time.sleep(poll_interval)
+        for retry in range(retries):
+            while time.time() < deadline:
+                if self.scope.query('TRIG_MODE?').strip() == 'STOP' and int(self.scope.query("*OPC?")) == 1:
+                    return
+                time.sleep(poll_interval)
+            print("No Trigger, retrying {}/{}".format(retry, retries))
+        raise TimeoutError("Timeout waiting for scope to trigger")
 
     def set_trigger_mode(self, trigger_mode)  -> None:
         """ set the scope trigger mode to: 'AUTO', 'NORM', 'SINGLE', or 'STOP'
