@@ -87,6 +87,7 @@ class HDF5FileHandler:
                     maxshape=(None, *data.shape),
                     dtype=data.dtype,
                 )
+                self._data[name].attrs['Description'] = datas['description']
                 self._hdr_data[name] = self._header_grp.create_dataset(name,
                                                                       shape=(0,),
                                                                       maxshape=(None,),
