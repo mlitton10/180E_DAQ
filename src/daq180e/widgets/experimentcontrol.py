@@ -280,7 +280,7 @@ class ExperimentControl(ApplicationTab):
 		QMessageBox.about(self, "Acquisition Status", "Data acquisition complete.")
 		self.enable_all_controls()
 		self.canvas.clear_visited_probe_position()
-		self.canvas.initialize_visited_points()
+		self.canvas.visited_points, self.canvas.finished_x, self.canvas.finished_y = self.canvas.initialize_visited_points()
 
 	def test_shot_finished(self):
 		QMessageBox.about(self, "Take Test Shot", "Test shot is finished.")
