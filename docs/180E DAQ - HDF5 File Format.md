@@ -68,9 +68,6 @@ When the writer changes, bump `FILE_FORMAT_VERSION` in `file_handler.py` and add
 
 ## Caveats when analysing
 
-> [!bug] `time` is all zeros
-> The dataset is created with the right length, but nothing is ever written into it. Rebuild the time axis from a stored header: `t[i] = horiz_offset + i * horiz_interval`. The reader below does this.
-
 > [!bug] Every trace's header is the header of the *last* trace read
 > `acquire_displayed_traces()` reads all traces first and only then collects headers. By that point the buffer holds the last trace's header, so `Headers/C1`, `Headers/C2`, … are identical within a record. The `wave_source` field tells you which channel it really came from.
 > - **Time fields** (`horiz_interval`, `horiz_offset`) are still right for all channels, because the scope's channels share one timebase.
